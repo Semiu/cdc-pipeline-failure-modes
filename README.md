@@ -7,11 +7,11 @@ What breaks in a CDC pipeline, and how to recover: schema drift, duplicates, rep
 Streaming: Kafka topics per table (Docker Compose locally: Postgres, Kafka, Debezium/Kafka Connect). Schema registry optional if time; JSON with schema evolution notes acceptable.
 - Sink: Kafka Connect Snowflake sink into raw staging tables in Snowflake (trial account), preserving CDC metadata (op type, before/after, source timestamp, offset).
 - Semantic layer (dbt):
-Staging models: deduplicate CDC events to latest state per primary key; handle deletes (tombstones/soft-delete flag); type casting, renaming.
-Intermediate/marts: submission completion, backlog, processing latency — metric definitions documented in dbt YAML (semantic layer).
-Tests: unique, not_null, relationships, accepted_values, source freshness; custom test for duplicate-event leakage.
-Docs: dbt docs generated; lineage graph screenshot in README.
-Orchestration: Dagster asset for dbt runs
+  Staging models: deduplicate CDC events to latest state per primary key; handle deletes (tombstones/soft-delete flag); type casting, renaming.
+  Intermediate/marts: submission completion, backlog, processing latency — metric definitions documented in dbt YAML (semantic layer).
+- Tests: unique, not_null, relationships, accepted_values, source freshness; custom test for duplicate-event leakage.
+- Docs: dbt docs generated; lineage graph screenshot in README.
+- Orchestration: Dagster asset for dbt runs
 
 ### Failure modes
 - Schema evolution mid-stream (add column in Postgres → Debezium/Kafka/Snowflake behavior).
