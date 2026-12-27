@@ -14,8 +14,8 @@ Docs: dbt docs generated; lineage graph screenshot in README.
 Orchestration: Dagster asset for dbt runs
 
 ### Failure modes
-Schema evolution mid-stream (add column in Postgres → Debezium/Kafka/Snowflake behavior).
-Out-of-order and duplicate events; idempotent merge logic in dbt staging.
-At-least-once delivery vs exactly-once claims; where dedupe actually happens.
-Replay/backfill from Kafka offsets after a downstream bug; recovery time measured.
-Delete handling and late-arriving updates vs metric correctness (completion definition defended, as in GC AI note).
+- Schema evolution mid-stream (add column in Postgres → Debezium/Kafka/Snowflake behavior).
+- Out-of-order and duplicate events; idempotent merge logic in dbt staging.
+- At-least-once delivery vs exactly-once claims; where dedupe actually happens.
+- Replay/backfill from Kafka offsets after a downstream bug; recovery time measured.
+- Delete handling and late-arriving updates vs metric correctness.
