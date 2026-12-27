@@ -4,7 +4,8 @@ What breaks in a CDC pipeline, and how to recover: schema drift, duplicates, rep
 ### Architecture and Tooling
 - Source: Postgres with logical replication (wal_level=logical). Synthetic data.
 - CDC: Debezium Postgres connector capturing row-level inserts/updates/deletes from WAL (log-based, not polling).
-Streaming: Kafka topics per table (Docker Compose locally: Postgres, Kafka, Debezium/Kafka Connect). Schema registry optional if time; JSON with schema evolution notes acceptable.
+- Streaming: Kafka topics per table (Docker Compose locally: Postgres, Kafka, Debezium/Kafka Connect). 
+- Schema registry: JSON with schema evolution notes.
 - Sink: Kafka Connect Snowflake sink into raw staging tables in Snowflake (trial account), preserving CDC metadata (op type, before/after, source timestamp, offset).
 - Semantic layer (dbt):
   Staging models: deduplicate CDC events to latest state per primary key; handle deletes (tombstones/soft-delete flag); type casting, renaming.
