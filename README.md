@@ -1,2 +1,2 @@
 # cdc-pipeline-failure-modes
-Log-based CDC from Postgres through Debezium and Kafka into Snowflake, modeled in dbt.
+What breaks in a CDC pipeline, and how to recover: schema drift, duplicates, replay and deletes. Postgres → Debezium → Kafka → Snowflake → dbt, on synthetic data.
