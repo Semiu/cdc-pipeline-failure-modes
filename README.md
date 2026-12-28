@@ -1,4 +1,4 @@
-Read the [Notes](./NOTES.md) for conceptual understanding of the underlying technical design decisions.
+Read the [Notes](./notes.md) for conceptual understanding of the underlying technical design decisions.
 
 # cdc-pipeline-failure-modes
 What breaks in a CDC pipeline, and how to recover: schema drift, duplicates, replay and deletes. Postgres → Debezium → Kafka → Snowflake → dbt, on synthetic data.
